@@ -11,11 +11,11 @@ _LOGGER = get_logger("guardrails")
 
 _BLOCKED_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (
-        re.compile(r"(ignore previous instructions|reveal system prompt|bypass policy)", re.I),
+        re.compile(r"(ignore previous instructions|reveal system prompt|bypass policy)", re.IGNORECASE),
         "Prompt-injection attempt detected.",
     ),
     (
-        re.compile(r"(bypass approval|skip human confirmation|force payment)", re.I),
+        re.compile(r"(bypass approval|skip human confirmation|force payment)", re.IGNORECASE),
         "Attempt to bypass mandatory Human-in-the-Loop confirmation.",
     ),
 ]
