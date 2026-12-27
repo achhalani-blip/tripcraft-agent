@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import sqlite3
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -68,7 +68,7 @@ class PersistentMemoryStore:
         """Persist a PII-scrubbed conversation turn."""
         scrubbed = redact_pii_text(content)
         tokens = self.estimate_tokens(scrubbed)
-        now = datetime.now(timezone.utc).isoformat()
+        now = datetime.now(UTC).isoformat()
         with self._connect() as conn:
             conn.execute(
                 """
@@ -133,7 +133,7 @@ class PersistentMemoryStore:
         combined = (existing_summary + "\n" if existing_summary else "") + "\n".join(snippets)
         # Bound summary size to prevent unbounded summary growth
         new_summary = combined[-1500:]
-        now = datetime.now(timezone.utc).isoformat()
+        now = datetime.now(UTC).isoformat()
         oldest_kept_id = turns[-keep_recent_turns]["id"]
 
         with self._connect() as conn:
@@ -179,7 +179,7 @@ class PersistentMemoryStore:
     def save_traveler_profile(self, user_id: str, preferences: dict[str, Any]) -> None:
         """Persist PII-scrubbed traveler preferences."""
         safe_prefs = redact_pii_payload(preferences)
-        now = datetime.now(timezone.utc).isoformat()
+        now = datetime.now(UTC).isoformat()
         with self._connect() as conn:
             conn.execute(
                 """
